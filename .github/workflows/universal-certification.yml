@@ -1,0 +1,32 @@
+name: Universal certification laboratory
+on:
+  push:
+    branches: [lab/universal-certification-2911]
+    paths: ['certification-lab/**', '.github/workflows/universal-certification.yml']
+permissions:
+  contents: read
+jobs:
+  receiver:
+    if: github.repository == 'alanharrryy-wq/HITECH_FORMS' && github.ref == 'refs/heads/lab/universal-certification-2911'
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include:
+          - {runner: windows-2025, os: Windows, arch: x64}
+          - {runner: ubuntu-24.04, os: Linux, arch: x64}
+          - {runner: ubuntu-24.04-arm, os: Linux, arch: arm64}
+          - {runner: macos-15-intel, os: Darwin, arch: x64}
+          - {runner: macos-15, os: Darwin, arch: arm64}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Receiver and canonical intake
+        env:
+          LAB_OS: ${{ matrix.os }}
+          LAB_ARCH: ${{ matrix.arch }}
+          LAB_RUNNER: ${{ matrix.runner }}
+        run: python certification-lab/lab.py
