@@ -1,0 +1,58 @@
+{
+  "schema": "hitech.universal.intake.v1",
+  "releaseTag": null,
+  "asset": null,
+  "sha256": null,
+  "bytes": null,
+  "sourceHead": null,
+  "sourceTree": null,
+  "publicReleaseReviewed": false,
+  "adapter": {
+    "path": "certification/universal_lab.py",
+    "args": [
+      "--work-root",
+      "--result",
+      "--platform"
+    ],
+    "resultSchema": "hitech.universal.result.v1",
+    "checks": [
+      "clean_install",
+      "code_atlas",
+      "change_assurance",
+      "mamastrophic",
+      "mcp_22",
+      "hybrid_static_dynamic",
+      "chromium",
+      "external_repos",
+      "scaling",
+      "identity_integrity",
+      "tampered_evidence",
+      "permissions_unknown",
+      "rollback",
+      "dependency_locks",
+      "deterministic_claims"
+    ],
+    "checkShape": {
+      "status": "PASS",
+      "executed": "positive integer",
+      "evidence": [
+        {
+          "path": "relative to work root",
+          "sha256": "64 hex"
+        }
+      ]
+    }
+  },
+  "archiveManifest": {
+    "path": "MANIFEST_SHA256.json",
+    "coverage": "all files except itself",
+    "files": [
+      {
+        "path": "relative path",
+        "bytes": "integer",
+        "sha256": "64 hex"
+      }
+    ]
+  },
+  "dependencyContract": "Per-platform locked Python dependencies and versions, exact Node/npm lock and matching Chromium; portable install and rollback; canonical commands and provenance; no private evidence in public output."
+}
